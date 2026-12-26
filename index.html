@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<title>اختبار: استقلال السودان</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #f2f0e9;
+    color: #14213d;
+    font-family: "Noto Naskh Arabic", "Droid Arabic Naskh", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 14px 16px 30vh 16px;
+  }
+  header { padding: 6px 2px 10px 2px; }
+  .title { font-size: 17px; font-weight: 700; color: #0f3d2e; }
+  .sub { font-size: 14px; color: #5b6472; margin-top: 2px; }
+  .bar {
+    height: 10px; background: #ddd9cc; border-radius: 6px; margin: 10px 0 4px 0; overflow: hidden;
+  }
+  .bar > i { display: block; height: 10px; width: 0%; background: #1d7a5f; border-radius: 6px; }
+  .count { font-size: 14px; color: #5b6472; text-align: left; }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e0dbcd;
+    border-radius: 16px;
+    padding: 16px 16px 18px 16px;
+    box-shadow: 0 2px 6px rgba(20,33,61,0.06);
+    margin-top: 8px;
+  }
+  .qtype {
+    display: inline-block;
+    font-size: 13px;
+    color: #1d7a5f;
+    background: #e7f2ec;
+    border-radius: 8px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+  .q { font-size: 21px; font-weight: 700; line-height: 1.65; margin: 0 0 14px 0; }
+
+  button.opt {
+    display: block;
+    width: 100%;
+    text-align: right;
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #14213d;
+    background: #fbfaf6;
+    border: 2px solid #d7d2c3;
+    border-radius: 14px;
+    padding: 15px 14px;
+    margin: 0 0 12px 0;
+    min-height: 60px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button.opt:active { background: #eceae2; }
+  button.opt .num {
+    display: inline-block;
+    min-width: 26px;
+    font-weight: 700;
+    color: #1d7a5f;
+  }
+  button.opt.right { background: #e3f4ea; border-color: #1d7a5f; }
+  button.opt.wrong { background: #fbe6e4; border-color: #b4322a; }
+  button.opt[disabled] { cursor: default; }
+
+  .fb {
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 4px 0 14px 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .fb.ok { background: #e3f4ea; border: 1px solid #9fd0b8; color: #0f3d2e; }
+  .fb.no { background: #fbe6e4; border: 1px solid #e2aca7; color: #7d221c; }
+  .fb b { display: block; font-size: 18px; margin-bottom: 2px; }
+
+  button.main {
+    display: block;
+    width: 100%;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    background: #1d7a5f;
+    border: 0;
+    border-radius: 14px;
+    padding: 17px 14px;
+    min-height: 62px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button.main:active { background: #155f49; }
+  button.ghost {
+    background: #fff;
+    color: #1d7a5f;
+    border: 2px solid #1d7a5f;
+  }
+  .score { font-size: 46px; font-weight: 700; color: #0f3d2e; text-align: center; margin: 6px 0 0 0; }
+  .score small { font-size: 20px; color: #5b6472; font-weight: 400; }
+  .verdict { text-align: center; font-size: 19px; font-weight: 700; margin: 4px 0 10px 0; }
+  .note { font-size: 16px; color: #465061; margin: 0 0 16px 0; }
+  .hide { display: none; }
+  .start-title { font-size: 24px; font-weight: 700; color: #0f3d2e; margin: 0 0 6px 0; }
+  ul.pts { margin: 0 0 16px 0; padding: 0 20px 0 0; font-size: 16px; color: #465061; }
+  ul.pts li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="title">اختبار الدرس الأول: استقلال السودان</div>
+    <div class="sub">تاريخ — الصف الثاني الثانوي</div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="count" id="count"></div>
+  </header>
+
+  <div id="screen-start" class="card">
+    <div class="start-title">جاهز؟</div>
+    <ul class="pts">
+      <li>١٥ سؤالًا: اختيار من متعدد وصح/خطأ.</li>
+      <li>بعد كل إجابة يظهر التصحيح مع سطر شرح.</li>
+      <li>في النهاية درجتك وتعليق قصير.</li>
+    </ul>
+    <button class="main" id="btn-start">ابدأ الاختبار</button>
+  </div>
+
+  <div id="screen-q" class="card hide">
+    <span class="qtype" id="qtype">اختيار من متعدد</span>
+    <p class="q" id="qtext"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide"></div>
+    <button class="main hide" id="btn-next">السؤال التالي</button>
+  </div>
+
+  <div id="screen-end" class="card hide">
+    <div class="verdict" id="verdict"></div>
+    <div class="score" id="score"></div>
+    <p class="note" id="note"></p>
+    <button class="main" id="btn-retry">أعد الاختبار</button>
+    <div style="height:12px"></div>
+    <button class="main ghost" id="btn-review">راجع الأسئلة التي أخطأت فيها</button>
+  </div>
+
+  <div id="screen-review" class="card hide">
+    <div class="start-title" style="font-size:20px">الأسئلة التي أخطأت فيها</div>
+    <div id="review"></div>
+    <div style="height:12px"></div>
+    <button class="main" id="btn-back">رجوع إلى النتيجة</button>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUESTIONS = [
+    { type: "mcq",
+      q: "من تلا نص إعلان الاستقلال داخل البرلمان في جلسة ١٩ ديسمبر ١٩٥٥؟",
+      opts: ["إسماعيل الأزهري", "عبد الرحمن محمد إبراهيم دبكة", "محمد أحمد محجوب", "أحمد محمد صالح"],
+      a: 1,
+      why: "دبكة نائب دائرة نيلا غرب هو من تلا نص الإعلان داخل البرلمان." },
+
+    { type: "tf",
+      q: "أُعلن استقلال السودان من داخل البرلمان في جلسة ١٩ ديسمبر ١٩٥٥.",
+      a: 0,
+      why: "الجلسة التاريخية للبرلمان كانت صباح الإثنين ١٩ ديسمبر ١٩٥٥، وفيها أُعلن الاستقلال وأُجيز انتخاب مجلس رأس دولة من خمسة أعضاء." },
+
+    { type: "mcq",
+      q: "في أي تاريخ أُقيم الاحتفال الرسمي بيوم الاستقلال وأُنزل فيه علم الحكم الثنائي ورُفع علم السودان؟",
+      opts: ["١٩ ديسمبر ١٩٥٥", "١ يناير ١٩٥٦", "١٢ يناير ١٩٥٣", "٢٢ مارس ١٩٥٥"],
+      a: 1,
+      why: "الاحتفال كان في سراي البرلمان في ١ يناير ١٩٥٦، ثم تحرك الحاضرون إلى القصر الجمهوري لإنزال العلم ورفع علم السودان." },
+
+    { type: "mcq",
+      q: "من كان رئيس أول وزارة وطنية، ورئيس الوزراء ووزير الداخلية والدفاع؟",
+      opts: ["محمد أحمد محجوب", "إسماعيل الأزهري", "عبد الرحمن دبكة", "السير جوفري أثر"],
+      a: 1,
+      why: "إسماعيل الأزهري زعيم الحزب الوطني الاتحادي ورئيس أول وزارة وطنية." },
+
+    { type: "tf",
+      q: "تأسس نادي الخريجين بأم درمان عام ١٩١٨ وكان أول منبر للمثقفين.",
+      a: 0,
+      why: "نادي الخريجين ١٩١٨ كان أول منبر للمثقفين، رفعوا فيه الوعي بالقضية الوطنية ونادوا بالقومية السودانية." },
+
+    { type: "mcq",
+      q: "من شارك إسماعيل الأزهري في إنزال علم الحكم الثنائي ورفع علم السودان بالقصر الجمهوري؟",
+      opts: ["محمد أحمد محجوب", "أحمد محمد يس", "اللواء حسين ذو الفقار صبري", "عبد الفتاح المغربي"],
+      a: 0,
+      why: "محمد أحمد محجوب زعيم المعارضة شارك رئيس الوزراء في إنزال علم الحكم الثنائي ورفع علم السودان." },
+
+    { type: "mcq",
+      q: "كم عدد أعضاء مجلس السيادة الأول؟",
+      opts: ["ثلاثة", "خمسة", "سبعة", "تسعة"],
+      a: 1,
+      why: "خمسة: أحمد محمد صالح، الدرديري محمد عثمان، عبد الفتاح المغربي، أحمد محمد يس، سريسو إيرو." },
+
+    { type: "mcq",
+      q: "في أي سنة نادى مؤتمر الخريجين بحق تقرير المصير في مذكرة المطالب؟",
+      opts: ["١٩٣٨", "١٩٤٢", "١٩٥٢", "١٩٥٣"],
+      a: 1,
+      why: "مذكرة المطالب ١٩٤٢ نادت بحق تقرير المصير، والخلاف في الرؤى بعدها أدى إلى انقسام المؤتمر وظهور الأحزاب." },
+
+    { type: "tf",
+      q: "اتفاقية الحكم الذاتي وُقّعت بين الحكومة السودانية والحكومة الفرنسية.",
+      a: 1,
+      why: "خطأ: وُقعت بين الحكومتين المصرية والبريطانية في ١٢ يناير ١٩٥٣." },
+
+    { type: "mcq",
+      q: "ما الاتفاقية التي وُقّعت في ١٢ يناير ١٩٥٣ وكانت الأساس القانوني للانتخابات والسودنة؟",
+      opts: ["اتفاقية الحكم الذاتي", "اتفاقية قناة السويس", "معاهدة ١٩٣٦", "اتفاقية أديس أبابا"],
+      a: 0,
+      why: "اتفاقية الحكم الذاتي بين الحكومتين المصرية والبريطانية، وكانت نقطة التحول من المطالبة إلى التنفيذ." },
+
+    { type: "tf",
+      q: "أول انتخابات برلمانية في السودان جرت في نوفمبر وديسمبر ١٩٥٣ على ٩٧ مقعدًا.",
+      a: 0,
+      why: "الانتخابات جرت بمشاركة جميع الأحزاب بإشراف لجنة برئاسة المهندس الهندي مكوارسن، على ٩٧ مقعدًا." },
+
+    { type: "mcq",
+      q: "أي حزب حصل على ٥١ مقعدًا من ٩٧ في نتيجة الانتخابات؟",
+      opts: ["حزب الأمة", "الحزب الوطني الاتحادي", "حزب الأشقاء", "الحزب الشيوعي"],
+      a: 1,
+      why: "الوطني الاتحادي ٥١ مقعدًا وحزب الأمة ٢٢، وتشكلت بعدها وزارة إسماعيل الأزهري." },
+
+    { type: "mcq",
+      q: "في أي تاريخ اكتملت السودنة ورفعت لجنة الخمسة تقريرها للحاكم العام البريطاني؟",
+      opts: ["٢٢ مارس ١٩٥٥", "١٩ ديسمبر ١٩٥٥", "١ يناير ١٩٥٦", "١٢ يناير ١٩٥٣"],
+      a: 0,
+      why: "لجنة الخمسة (ثلاثة سودانيين ومصري وبريطاني) حلت السودانيين محل الأجانب في وظائف الدولة، وأتمت عملها في ٢٢ مارس ١٩٥٥." },
+
+    { type: "tf",
+      q: "رُفع علم الحكم الثنائي في القصر الجمهوري يوم الاستقلال.",
+      a: 1,
+      why: "خطأ: أُنزل علم الحكم الثنائي ورُفع علم السودان بألوانه الثلاثة." },
+
+    { type: "tf",
+      q: "من أهداف الدرس أن يرسم الطالب خريطة السودان المستقل السياسية والإدارية.",
+      a: 0,
+      why: "أهداف الدرس الأربعة: ظروف الاستقلال، تقدير كفاح السودانيين، وصف واقع البلاد عند فجر الاستقلال، ورسم الخريطة السياسية والإدارية." }
+  ];
+
+  var LETTERS = ["أ", "ب", "ج", "د"];
+  var idx = 0, score = 0, answered = false, wrongList = [];
+
+  var el = {
+    prog: document.getElementById("prog"),
+    count: document.getElementById("count"),
+    start: document.getElementById("screen-start"),
+    qs: document.getElementById("screen-q"),
+    end: document.getElementById("screen-end"),
+    review: document.getElementById("screen-review"),
+    qtype: document.getElementById("qtype"),
+    qtext: document.getElementById("qtext"),
+    opts: document.getElementById("opts"),
+    fb: document.getElementById("fb"),
+    next: document.getElementById("btn-next"),
+    score: document.getElementById("score"),
+    verdict: document.getElementById("verdict"),
+    note: document.getElementById("note"),
+    reviewBody: document.getElementById("review")
+  };
+
+  function show(which) {
+    el.start.className = "card" + (which === "start" ? "" : " hide");
+    el.qs.className = "card" + (which === "q" ? "" : " hide");
+    el.end.className = "card" + (which === "end" ? "" : " hide");
+    el.review.className = "card" + (which === "review" ? "" : " hide");
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    var q = QUESTIONS[idx];
+    answered = false;
+    el.qtype.textContent = q.type === "mcq" ? "اختيار من متعدد" : "صح أم خطأ";
+    el.qtext.textContent = q.q;
+    el.count.textContent = "سؤال " + toAr(idx + 1) + " من " + toAr(QUESTIONS.length);
+    el.prog.style.width = Math.round((idx / QUESTIONS.length) * 100) + "%";
+    el.fb.className = "fb hide";
+    el.next.className = "main hide";
+    el.next.textContent = (idx === QUESTIONS.length - 1) ? "أظهر النتيجة" : "السؤال التالي";
+    el.opts.innerHTML = "";
+
+    var labels = q.type === "mcq" ? q.opts : ["صح", "خطأ"];
+    for (var i = 0; i < labels.length; i++) {
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.setAttribute("type", "button");
+      b.setAttribute("data-i", String(i));
+      if (q.type === "mcq") {
+        var n = document.createElement("span");
+        n.className = "num";
+        n.textContent = LETTERS[i] + ")";
+        b.appendChild(n);
+        b.appendChild(document.createTextNode(" " + labels[i]));
+      } else {
+        b.textContent = labels[i];
+      }
+      b.onclick = onAnswer;
+      el.opts.appendChild(b);
+    }
+    show("q");
+  }
+
+  function onAnswer(e) {
+    if (answered) return;
+    answered = true;
+    var q = QUESTIONS[idx];
+    var picked = parseInt(e.currentTarget.getAttribute("data-i"), 10);
+    var buttons = el.opts.getElementsByTagName("button");
+    var correct = (picked === q.a);
+
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      var bi = parseInt(buttons[i].getAttribute("data-i"), 10);
+      if (bi === q.a) buttons[i].className = "opt right";
+      if (bi === picked && !correct) buttons[i].className = "opt wrong";
+    }
+
+    if (correct) {
+      score++;
+      el.fb.className = "fb ok";
+      el.fb.innerHTML = "<b>إجابة صحيحة ✔</b>" + esc(q.why);
+    } else {
+      wrongList.push(idx);
+      el.fb.className = "fb no";
+      el.fb.innerHTML = "<b>إجابة خطأ ✘</b>" + esc(q.why);
+    }
+    el.next.className = "main";
+  }
+
+  function next() {
+    if (idx < QUESTIONS.length - 1) { idx++; render(); }
+    else { finish(); }
+  }
+
+  function finish() {
+    el.prog.style.width = "100%";
+    el.count.textContent = "";
+    el.score.innerHTML = toAr(score) + " <small>من " + toAr(QUESTIONS.length) + "</small>";
+    var pct = score / QUESTIONS.length;
+    var v, n;
+    if (pct === 1) { v = "كامل الدرجة 🎉"; n = "ممتاز. الدرس كله عندك، راجع الجدول مرة سريعة قبل الاختبار."; }
+    else if (pct >= 0.8) { v = "ممتاز"; n = "قوي جدًا. الباقي تفاصيل صغيرة، شوف الأسئلة اللي أخطأت فيها وخلاص."; }
+    else if (pct >= 0.6) { v = "جيد"; n = "أساسك موجود. راجع التواريخ والشخصيات في الجدول وستعيده بعدها."; }
+    else if (pct >= 0.4) { v = "مقبول"; n = "تحتاج مراجعة. اقرأ جدول الأحداث مرتبًا ثم أعد الاختبار."; }
+    else { v = "يحتاج مراجعة"; n = "ابدأ بالملخص: العناوين ثم الشخصيات ثم التواريخ، وبعدها أعد الاختبار."; }
+    el.verdict.textContent = v;
+    el.note.textContent = n;
+    document.getElementById("btn-review").className = "main ghost" + (wrongList.length ? "" : " hide");
+    show("end");
+  }
+
+  function review() {
+    el.reviewBody.innerHTML = "";
+    if (!wrongList.length) {
+      var p = document.createElement("p");
+      p.className = "note";
+      p.textContent = "لا يوجد خطأ.";
+      el.reviewBody.appendChild(p);
+    }
+    for (var k = 0; k < wrongList.length; k++) {
+      var q = QUESTIONS[wrongList[k]];
+      var box = document.createElement("div");
+      box.style.borderTop = "1px solid #e0dbcd";
+      box.style.paddingTop = "10px";
+      box.style.marginTop = "10px";
+      var t = document.createElement("p");
+      t.className = "q";
+      t.style.fontSize = "17px";
+      t.textContent = toAr(wrongList[k] + 1) + ". " + q.q;
+      var a = document.createElement("p");
+      a.className = "note";
+      a.style.margin = "0 0 6px 0";
+      a.textContent = "الصحيح: " + (q.type === "mcq" ? q.opts[q.a] : (q.a === 0 ? "صح" : "خطأ")) + " — " + q.why;
+      box.appendChild(t);
+      box.appendChild(a);
+      el.reviewBody.appendChild(box);
+    }
+    show("review");
+  }
+
+  function toAr(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(parseInt(d, 10)); });
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  document.getElementById("btn-start").onclick = function () { idx = 0; score = 0; wrongList = []; render(); };
+  el.next.onclick = next;
+  document.getElementById("btn-retry").onclick = function () { idx = 0; score = 0; wrongList = []; render(); };
+  document.getElementById("btn-review").onclick = review;
+  document.getElementById("btn-back").onclick = function () { show("end"); };
+})();
+</script>
+</body>
+</html>
